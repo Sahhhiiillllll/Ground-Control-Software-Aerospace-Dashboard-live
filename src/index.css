@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Core Body Layout styling */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0e17;
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars for Terminal logs & Telemetry panels */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #111622;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f293d;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00d2ff;
+}
+
+/* Status indicator micro-animations */
+@keyframes status-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.animate-status-pulse {
+  animation: status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes signal-ping {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-signal-ping {
+  animation: signal-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Flashing critical warnings */
+@keyframes critical-alert {
+  0%, 100% { background-color: rgba(239, 68, 68, 0.05); border-color: rgba(239, 68, 68, 0.4); }
+  50% { background-color: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 1); }
+}
+.animate-critical-alert {
+  animation: critical-alert 1s infinite;
+}
+
+/* Flashing warnings */
+@keyframes warning-alert {
+  0%, 100% { background-color: rgba(245, 158, 11, 0.05); border-color: rgba(245, 158, 11, 0.4); }
+  50% { background-color: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 1); }
+}
+.animate-warning-alert {
+  animation: warning-alert 1.5s infinite;
+}
+
+/* Digital readout formatting utilities */
+.font-digital {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-header-font {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+/* Standard military-grade thin borders */
+.panel-border {
+  border: 1px solid #1f293d;
+}
+
+/* Subtle corner decoration to mimic physical displays */
+.corner-decor {
+  position: relative;
+}
+.corner-decor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-top: 1px solid #00d2ff;
+  border-left: 1px solid #00d2ff;
+}
+.corner-decor::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  height: 4px;
+  border-bottom: 1px solid #00d2ff;
+  border-right: 1px solid #00d2ff;
+}
+
+/* Remove default Leaflet background styles to match GCS */
+.leaflet-container {
+  background: #0a0e17 !important;
+  font-family: inherit;
+}
+.leaflet-bar {
+  border: 1px solid #1f293d !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a {
+  background-color: #111622 !important;
+  color: #f1f5f9 !important;
+  border-bottom: 1px solid #1f293d !important;
+  transition: all 0.2s;
+}
+.leaflet-bar a:hover {
+  background-color: #171e2e !important;
+  color: #00d2ff !important;
+}
